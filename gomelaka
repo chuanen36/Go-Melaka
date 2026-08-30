@@ -1,0 +1,3470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GO MELAKA showcases the best of Melaka while helping local businesses increase visibility, attract customers and support local tourism.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+
+  /* =========================
+     GO MELAKA THEME
+     BLUE + YELLOW + WHITE + GREY + BLACK
+     ========================= */
+
+  /* BLUE */
+  --purple-900:#16466A;
+  --purple-800:#1B5A82;
+  --purple-700:#2873A3;
+  --purple-600:#3B8ABD;
+  --purple-500:#5AA5CF;
+
+  /* YELLOW */
+  --yellow-400:#FECC07;
+  --yellow-500:#E8B900;
+  --yellow-700:#8A6400;
+
+  /* WHITE + LIGHT GREY */
+  --paper:#FFFFFF;
+  --paper-2:#F2F2F2;
+  --steel:#D9D9D9;
+
+  /* BLACK + GREY */
+  --ink:#111111;
+  --ink-soft:#555555;
+
+  --white:#FFFFFF;
+
+  --line:rgba(0,0,0,0.14);
+
+  --radius:2px;
+
+  --font-display:'Archivo Expanded', sans-serif;
+  --font-body:'Work Sans', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+img,
+svg{
+  display:block;
+  max-width:100%;
+}
+
+a{
+  color:inherit;
+}
+
+.wrap{
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+@media(max-width:640px){
+  .wrap{
+    padding:0 20px;
+  }
+}
+
+
+/* =========================
+   HAZARD
+========================= */
+
+.hazard{
+  height:14px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--yellow-400) 0 18px,
+      var(--purple-900) 18px 36px
+    );
+}
+
+
+/* =========================
+   TAG
+========================= */
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+
+  letter-spacing:.06em;
+  text-transform:uppercase;
+
+  color:var(--purple-700);
+
+  padding:5px 12px 5px 10px;
+
+  border:1.5px solid var(--purple-700);
+  border-radius:20px;
+
+  background:var(--white);
+}
+
+.tag::before{
+  content:"";
+  width:7px;
+  height:7px;
+
+  border-radius:50%;
+
+  background:var(--yellow-400);
+  border:1.5px solid var(--purple-700);
+
+  flex:none;
+}
+
+.tag.on-dark{
+  color:var(--yellow-400);
+  border-color:var(--yellow-400);
+  background:transparent;
+}
+
+.tag.on-dark::before{
+  background:var(--purple-900);
+  border-color:var(--yellow-400);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header.site{
+  background:var(--white);
+  border-bottom:1px solid var(--line);
+
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+
+  width:100%;
+  z-index:9999;
+}
+
+main{
+  padding-top:74px;
+}
+
+.navrow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  height:74px;
+  padding:8px 0;
+
+  gap:20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  text-decoration:none;
+}
+
+.brand-mark{
+  width:42px;
+  height:42px;
+  flex:none;
+}
+
+.brand-name{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:19px;
+
+  letter-spacing:.01em;
+
+  color:var(--purple-900);
+
+  line-height:1.1;
+}
+
+.brand-sub{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+
+  letter-spacing:.08em;
+  text-transform:uppercase;
+
+  color:var(--ink-soft);
+}
+
+
+/* NAV */
+
+nav.main{
+  display:flex;
+  gap:28px;
+}
+
+nav.main a{
+  text-decoration:none;
+
+  font-size:14px;
+  font-weight:600;
+
+  color:var(--ink);
+
+  position:relative;
+
+  padding:4px 0;
+}
+
+nav.main a:hover{
+  color:var(--purple-700);
+}
+
+
+/* BUTTON */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  font-family:var(--font-body);
+  font-weight:700;
+  font-size:14px;
+
+  padding:11px 20px;
+
+  border-radius:var(--radius);
+
+  text-decoration:none;
+
+  border:1.5px solid transparent;
+
+  cursor:pointer;
+
+  white-space:nowrap;
+}
+
+.btn-primary{
+  background:var(--yellow-400);
+  color:var(--purple-900);
+
+  border-color:var(--yellow-400);
+}
+
+.btn-primary:hover{
+  background:var(--yellow-500);
+}
+
+.btn-ghost{
+  background:transparent;
+
+  color:var(--purple-900);
+
+  border-color:var(--purple-900);
+}
+
+.btn-ghost:hover{
+  background:var(--purple-900);
+  color:var(--white);
+}
+
+.btn-ghost.on-dark{
+  color:var(--paper);
+  border-color:var(--paper);
+}
+
+.btn-ghost.on-dark:hover{
+  background:var(--paper);
+  color:var(--purple-900);
+}
+
+
+/* MOBILE NAV */
+
+.navtoggle{
+  display:none;
+}
+
+@media(max-width:820px){
+
+  nav.main{
+    position:fixed;
+
+    inset:64px 0 0 0;
+
+    background:var(--white);
+
+    flex-direction:column;
+
+    padding:28px;
+
+    gap:6px;
+
+    transform:translateX(100%);
+
+    transition:transform .25s ease;
+
+    z-index:49;
+  }
+
+  nav.main.open{
+    transform:translateX(0);
+  }
+
+  nav.main a{
+    padding:14px 4px;
+
+    border-bottom:1px solid var(--line);
+
+    font-size:16px;
+  }
+
+  .navtoggle{
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    width:40px;
+    height:40px;
+
+    border:1.5px solid var(--purple-900);
+
+    border-radius:var(--radius);
+
+    background:none;
+
+    cursor:pointer;
+
+    flex:none;
+  }
+
+  .nav-desktop-cta{
+    display:none;
+  }
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  position:relative;
+
+  background-image:url("melaka.webp");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  color:var(--paper);
+
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:rgba(6,43,69,0.62);
+
+  pointer-events:none;
+}
+
+.hero-grid{
+  position:relative;
+
+  display:grid;
+
+  grid-template-columns:1.15fr 1fr;
+
+  gap:40px;
+
+  align-items:center;
+
+  min-height:420px;
+
+  padding:35px 0;
+}
+
+.hero h1{
+  font-family:var(--font-display);
+
+  font-weight:800;
+
+  font-size:clamp(34px,5vw,58px);
+
+  line-height:1.02;
+
+  margin:18px 0 0;
+
+  color:var(--white);
+}
+
+.hero h1 .accent{
+  color:var(--yellow-400);
+}
+
+.hero p.lede{
+  margin:22px 0 0;
+
+  font-size:16px;
+
+  color:#FFFFFF;
+
+  max-width:48ch;
+}
+
+.hero p{
+  max-width:620px;
+}
+
+.hero-ctas{
+  display:flex;
+
+  gap:14px;
+
+  margin-top:32px;
+
+  flex-wrap:wrap;
+}
+
+.hero-art{
+  position:relative;
+}
+
+.hero-art svg{
+  width:100%;
+  height:auto;
+}
+
+
+/* =========================
+   GENERAL SECTION
+========================= */
+
+section{
+  padding:76px 0;
+}
+
+@media(max-width:640px){
+
+  section{
+    padding:52px 0;
+  }
+
+}
+
+section.paper2{
+  background:var(--paper-2);
+}
+
+section.steel{
+  background:var(--steel);
+}
+
+section.dark{
+  background:var(--purple-900);
+
+  color:var(--paper);
+}
+
+.section-head{
+  max-width:640px;
+
+  margin-bottom:20px;
+}
+
+.section-head h2{
+  font-family:var(--font-display);
+
+  font-weight:800;
+
+  font-size:clamp(26px,3.4vw,38px);
+
+  margin:16px 0 0;
+
+  line-height:1.08;
+
+  color:var(--purple-900);
+}
+
+section.dark .section-head h2{
+  color:var(--white);
+}
+
+
+/* =========================
+   SERVICES
+========================= */
+
+.services{
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:1px;
+
+  background:var(--line);
+
+  border:1px solid var(--line);
+}
+
+@media(max-width:900px){
+
+  .hero-grid{
+    grid-template-columns:1fr;
+
+    min-height:350px;
+
+    padding:30px 0;
+  }
+
+}
+
+@media(max-width:560px){
+
+  .services{
+    grid-template-columns:1fr;
+  }
+
+}
+
+.svc-card{
+  background:var(--white);
+
+  padding:30px 26px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:14px;
+
+  transition:background .15s ease;
+}
+
+.svc-card:hover{
+  background:var(--paper-2);
+}
+
+.svc-icon{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  margin-bottom:10px;
+}
+.svc-card h3{
+  font-family:var(--font-display);
+
+  font-weight:700;
+
+  font-size:18px;
+
+  margin:0;
+
+  color:var(--purple-900);
+}
+
+.svc-card p{
+  font-size:14px;
+
+  color:var(--ink-soft);
+
+  margin:0;
+}
+
+.svc-card .learn{
+  margin-top:auto;
+
+  font-family:var(--font-mono);
+
+  font-size:11.5px;
+
+  font-weight:600;
+
+  letter-spacing:.04em;
+
+  text-transform:uppercase;
+
+  color:var(--purple-700);
+
+  padding-top:14px;
+
+  border-top:1px solid var(--line);
+}
+
+
+/* =====================================================
+   BENEFITS SECTION
+   THIS IS THE PART THAT FIXES YOUR SECOND PHOTO
+===================================================== */
+
+.benefits-section{
+  background:var(--purple-900);
+
+  color:var(--paper);
+
+  padding:76px 0 82px;
+
+  width:100%;
+}
+
+
+/* Center the heading like your first photo */
+
+.benefits-section .section-head{
+  max-width:640px;
+
+  margin:0 0 44px;
+
+  text-align:left;
+}
+
+.benefits-section .section-head h2{
+  color:var(--white);
+
+  font-size:clamp(28px,4vw,44px);
+
+  line-height:1.08;
+
+  margin-top:18px;
+}
+
+
+/* Three benefit cards */
+
+.benefit-cards{
+  width:min(900px,100%);
+
+  margin:0 auto;
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:1px;
+
+  background:rgba(255,255,255,.18);
+
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.benefit-card{
+  background:var(--paper);
+
+  color:var(--ink);
+
+  min-height:210px;
+
+  padding:34px 28px;
+
+  text-align:center;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:flex-start;
+}
+
+.benefit-card svg{
+  width:46px;
+  height:46px;
+
+  margin-bottom:20px;
+
+  color:var(--purple-700);
+}
+
+.benefit-card h3{
+  font-family:var(--font-display);
+
+  font-weight:700;
+
+  font-size:17px;
+
+  line-height:1.25;
+
+  margin:0;
+
+  color:var(--purple-900);
+}
+
+.benefit-card p{
+  margin:10px 0 0;
+
+  font-size:13px;
+
+  color:var(--ink-soft);
+}
+
+
+/* Text underneath */
+
+.benefit-descriptions{
+  width:min(900px,100%);
+
+  margin:0 auto;
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:40px;
+
+  padding-top:42px;
+}
+
+.benefit-description{
+  position:relative;
+
+  text-align:left;
+
+  padding-top:24px;
+}
+
+.benefit-description::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+
+  left:0;
+
+  right:0;
+
+  height:3px;
+
+  background:var(--yellow-400);
+}
+
+.benefit-description p{
+  font-size:14px;
+
+  line-height:1.65;
+
+  color:#D9CBE0;
+
+  margin:0;
+}
+
+
+/* Mobile */
+
+@media(max-width:760px){
+
+  .benefit-cards{
+    grid-template-columns:1fr;
+  }
+
+  .benefit-card{
+    min-height:auto;
+  }
+
+  .benefit-descriptions{
+    grid-template-columns:1fr;
+
+    gap:28px;
+  }
+
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.cta-band{
+  background:var(--yellow-400);
+
+  color:var(--purple-900);
+
+  padding:52px 0;
+}
+
+.cta-flex{
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:28px;
+
+  flex-wrap:wrap;
+}
+
+.cta-band h3{
+  font-family:var(--font-display);
+
+  font-size:clamp(22px,3vw,30px);
+
+  margin:6px 0 0;
+}
+
+.cta-band p{
+  font-size:14px;
+
+  margin:10px 0 0;
+
+  max-width:48ch;
+
+  color:var(--purple-800);
+}
+
+.cta-btns{
+  display:flex;
+
+  gap:12px;
+
+  flex-wrap:wrap;
+}
+
+.btn-dark{
+  background:var(--purple-900);
+
+  color:var(--white);
+}
+
+.btn-dark:hover{
+  background:var(--purple-800);
+}
+
+.btn-outline-dark{
+  background:transparent;
+
+  color:var(--purple-900);
+
+  border-color:var(--purple-900);
+}
+
+.btn-outline-dark:hover{
+  background:var(--purple-900);
+
+  color:var(--white);
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+  display:grid;
+
+  grid-template-columns:1.1fr .9fr;
+
+  gap:56px;
+
+  align-items:start;
+}
+
+@media(max-width:860px){
+
+  .about-grid{
+    grid-template-columns:1fr;
+
+    gap:36px;
+  }
+
+}
+
+.about-copy p{
+  font-size:15px;
+
+  color:var(--ink-soft);
+
+  margin:0 0 14px;
+}
+
+.mvv{
+  display:flex;
+
+  flex-direction:column;
+
+  gap:22px;
+}
+
+.mvv-item{
+  background:var(--white);
+
+  border:1px solid var(--line);
+
+  border-left:4px solid var(--purple-700);
+
+  padding:18px 20px;
+
+  border-radius:var(--radius);
+}
+
+.mvv-item h4{
+  font-family:var(--font-display);
+
+  font-size:14px;
+
+  letter-spacing:.03em;
+
+  text-transform:uppercase;
+
+  color:var(--purple-700);
+
+  margin:0 0 8px;
+}
+
+.mvv-item p{
+  font-size:14px;
+
+  margin:0;
+
+  color:var(--ink);
+}
+
+
+/* =========================
+   VALUES
+========================= */
+
+.values-grid{
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  gap:20px;
+
+  margin-top:52px;
+}
+
+@media(max-width:760px){
+
+  .values-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+.value-num{
+  font-family:var(--font-mono);
+
+  font-size:12px;
+
+  color:var(--yellow-700);
+
+  background:var(--yellow-400);
+
+  display:inline-block;
+
+  padding:2px 8px;
+
+  border-radius:20px;
+
+  margin-bottom:12px;
+}
+
+.value-card p{
+  font-size:13.5px;
+
+  color:var(--ink-soft);
+
+  margin:0;
+}
+
+
+/* =========================
+   DETAIL ROW
+========================= */
+
+.detail-row{
+  display:grid;
+
+  grid-template-columns:.85fr 1.15fr;
+
+  gap:48px;
+
+  align-items:center;
+
+  padding:64px 0;
+
+  border-top:1px solid var(--line);
+}
+
+.detail-row.reverse{
+  direction:rtl;
+}
+
+.detail-row.reverse > *{
+  direction:ltr;
+}
+
+@media(max-width:860px){
+
+  .detail-row,
+  .detail-row.reverse{
+    grid-template-columns:1fr;
+
+    direction:ltr;
+
+    gap:28px;
+
+    padding:44px 0;
+  }
+
+}
+
+.detail-visual{
+  background:var(--purple-900);
+
+  border-radius:var(--radius);
+
+  padding:36px;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+.detail-visual img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+  position:relative;
+}
+
+.detail-visual .stripe{
+  position:absolute;
+
+  left:0;
+  right:0;
+  bottom:0;
+
+  height:10px;
+
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--yellow-400) 0 14px,
+      var(--purple-900) 14px 28px
+    );
+}
+
+.detail-copy h3{
+  font-family:var(--font-display);
+
+  font-weight:800;
+
+  font-size:26px;
+
+  margin:14px 0 0;
+
+  color:var(--purple-900);
+}
+
+.detail-copy p{
+  font-size:14.5px;
+
+  color:var(--ink-soft);
+
+  margin:18px 0 0;
+
+  max-width:52ch;
+}
+
+.chip-list{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:10px;
+
+  margin-top:20px;
+}
+
+.chip{
+  font-size:13px;
+
+  font-weight:600;
+
+  color:var(--purple-800);
+
+  background:var(--white);
+
+  border:1px solid var(--line);
+
+  padding:7px 14px;
+
+  border-radius:20px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  background:var(--purple-900);
+
+  color:var(--paper-2);
+
+  padding:64px 0 28px;
+}
+
+.foot-grid{
+  display:grid;
+
+  grid-template-columns:1.3fr 1fr 1fr;
+
+  gap:44px;
+}
+
+@media(max-width:760px){
+
+  .foot-grid{
+    grid-template-columns:1fr;
+
+    gap:36px;
+  }
+
+}
+
+.foot-brand{
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  margin-bottom:16px;
+}
+
+.foot-brand .brand-name{
+  color:var(--white);
+}
+
+.foot-brand svg{
+  width:36px;
+  height:36px;
+}
+
+footer p{
+  font-size:13.5px;
+
+  color:#C9BAD1;
+
+  margin:0 0 8px;
+
+  max-width:38ch;
+}
+
+footer h6{
+  font-family:var(--font-mono);
+
+  font-size:11.5px;
+
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+
+  color:var(--yellow-400);
+
+  margin:0 0 16px;
+}
+
+footer .contact-line{
+  display:flex;
+
+  gap:10px;
+
+  font-size:14px;
+
+  margin-bottom:12px;
+
+  color:var(--white);
+}
+
+footer .contact-line svg{
+  width:18px;
+
+  height:18px;
+
+  flex:none;
+
+  margin-top:2px;
+
+  color:var(--yellow-400);
+}
+
+footer nav a{
+  display:block;
+
+  font-size:14px;
+
+  color:#D9CBE0;
+
+  text-decoration:none;
+
+  margin-bottom:10px;
+}
+
+footer nav a:hover{
+  color:var(--yellow-400);
+}
+
+.foot-bottom{
+  margin-top:52px;
+
+  padding-top:24px;
+
+  border-top:1px solid rgba(255,255,255,0.12);
+
+  display:flex;
+
+  justify-content:space-between;
+
+  flex-wrap:wrap;
+
+  gap:10px;
+
+  font-size:12.5px;
+
+  color:#9C88A6;
+
+  font-family:var(--font-mono);
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+.reveal{
+  opacity:0;
+
+  transform:translateY(16px);
+
+  transition:
+    opacity .5s ease,
+    transform .5s ease;
+}
+
+.reveal.in{
+  opacity:1;
+
+  transform:none;
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .reveal{
+    opacity:1;
+
+    transform:none;
+
+    transition:none;
+  }
+
+  html{
+    scroll-behavior:auto;
+  }
+
+}
+
+
+/* =========================
+   FOCUS
+========================= */
+
+:focus-visible{
+  outline:2.5px solid var(--purple-700);
+
+  outline-offset:2px;
+}
+
+section.dark :focus-visible,
+.hero :focus-visible{
+  outline-color:var(--yellow-400);
+}
+
+/* Reduce space between 360° title and cards */
+#about{
+  padding-bottom:76px;
+}
+
+.eco-section{
+  padding-top:20px;
+}
+
+/* FORCE DISTRIBUTION INTO 2 COLUMNS */
+
+.distribution-grid {
+  display: grid ;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) ;
+  gap: 50px 40px ;
+  width: 100%;
+}
+
+.distribution-grid > .detail-row {
+  width: 100% ;
+  margin: 0 ;
+  display: flex ;
+  flex-direction: column ;
+}
+
+/* Make both columns equal */
+.distribution-grid > .detail-row .detail-visual {
+  width: 100% ;
+}
+
+.distribution-grid > .detail-row .detail-copy {
+  width: 100% ;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .distribution-grid {
+    grid-template-columns: 1fr ;
+  }
+}
+
+/* FORCE ECO HEADING INTO ONE LINE */
+
+.eco-heading,
+.eco-heading h2 {
+  width: max-content ;
+  max-width: none ;
+  white-space: nowrap ;
+  display: block ;
+}
+
+.eco-heading h2 {
+  margin: 16px 0 0 ;
+}
+
+.eco-section .wrap,
+.eco-section .section-head {
+  max-width: none ;
+}
+
+/* =========================
+   360° MARKETING TITLE COLOR
+   ========================= */
+
+#about .eco-heading h2 {
+  color: var(--purple-900) ;
+}
+
+#about .eco-heading {
+  color: var(--purple-900) ;
+}
+
+#about .eco-heading .eco-tag {
+  color: var(--purple-700) ;
+  border-color: var(--purple-700) ;
+}
+
+#about .eco-heading .eco-tag::before {
+  background: var(--yellow-400) ;
+  border-color: var(--purple-700) ;
+}
+
+footer > .wrap > .foot-grid > div:first-child p {
+  color: #FFFFFF;
+}
+
+.foot-brand img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+
+.logo-image{
+  width:280px;
+  height:220px;
+  object-fit:contain;
+  display:block;
+}
+
+.footer-melaka{
+  color:var(--yellow-400);
+}
+
+.network-desc{
+  white-space: normal;
+}
+
+html,
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+main{
+  width:100%;
+  max-width:100%;
+}
+
+section,
+header,
+footer{
+  max-width:100%;
+}
+
+@media(max-width:640px){
+
+  .eco-heading{
+    width:100%;
+    max-width:100%;
+    white-space:normal;
+  }
+
+  .eco-heading h2{
+    white-space:normal;
+  }
+
+  .network-desc{
+    white-space:normal;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="site">
+
+  <div class="wrap navrow">
+
+  <a class="brand" href="#top">
+  <img
+    src="GOMELAKA.png"
+    alt="GO MELAKA Logo"
+    class="logo-image"
+  >
+</a>
+
+
+    <nav class="main" id="mainNav">
+
+      <a href="#mission">
+        Our Mission
+      </a>
+
+      <a href="#benefits">
+        Benefits
+      </a>
+
+      <a href="#why">
+        Why
+      </a>
+
+      <a href="#about">
+        About
+      </a>
+
+      <a href="#contact">
+        Contact
+      </a>
+
+    </nav>
+
+
+    <div
+      style="
+        display:flex;
+        align-items:center;
+        gap:12px;
+      "
+    >
+
+      <a
+        class="btn btn-primary nav-desktop-cta"
+        href="#contact"
+      >
+        Get a Quote
+      </a>
+
+
+      <button
+        class="navtoggle"
+        id="navToggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+        >
+
+          <path
+            d="M2 5h16M2 10h16M2 15h16"
+            stroke="#28081F"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+
+        </svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<main id="top">
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <div class="wrap hero-grid">
+
+    <div>
+
+      <span class="tag on-dark">
+        Travel &amp; Business Guide
+      </span>
+
+
+      <h1>
+        GO
+        <span class="accent">
+          MELAKA
+        </span>
+      </h1>
+
+
+      <p class="lede">
+
+        <strong>
+          GO MELAKA
+        </strong>
+
+        is to showcase the best of Melaka while helping local merchants increase visibility, attract more customers, and strengthen their brand presence.
+
+      </p>
+
+
+      <div class="hero-ctas">
+
+        <a
+          class="btn btn-primary"
+          href="tel:0374990000"
+        >
+          Call Us
+        </a>
+
+
+        <a
+          class="btn btn-ghost on-dark"
+          href="#contact"
+        >
+          Get a Quotation
+        </a>
+
+      </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     OUR MISSION
+========================= -->
+
+<section id="mission">
+
+  <div class="wrap">
+
+    <div class="section-head reveal">
+
+      <span class="tag">
+        Our Mission
+      </span>
+
+      <h2>
+        What we offer
+      </h2>
+
+    </div>
+
+
+    <div class="services reveal">
+
+
+      <!-- CARD 1 -->
+
+      <div class="svc-card">
+
+        <img
+  class="svc-icon"
+  src="first.jpg"
+  alt="Melaka Storytelling"
+>
+
+        <h3>
+          Melaka Storytelling
+        </h3>
+
+
+        <p>
+          Story-driven content that brings destinations and local businesses to life. Through engaging narratives, visuals, and video highlight the people, culture, and experiences behind each place.
+        </p>
+
+      </div>
+
+
+
+      <!-- CARD 2 -->
+
+      <div class="svc-card">
+
+       <img
+  class="svc-icon"
+  src="second.jpeg"
+  alt="Melaka Storytelling"
+>
+
+
+        <h3>
+          Travel Itinerary
+        </h3>
+
+
+        <p>
+          Curated travel itineraries that help visitors explore Melaka efficiently, covering top attractions, local experiences, and recommended dining spots.
+        </p>
+
+      </div>
+
+
+
+      <!-- CARD 3 -->
+
+      <div class="svc-card">
+
+       <img
+  class="svc-icon"
+  src="third.jpeg"
+  alt="Melaka Storytelling"
+>
+
+
+        <h3>
+          Exclusive Deals &amp; Offers
+        </h3>
+
+
+        <p>
+          Nearby deals and promotions that enhance traveler value and experience while driving traffic and sales for local businesses.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BENEFITS TO YOU
+     FIXED VERSION
+===================================================== -->
+
+<section
+  id="benefits"
+  class="benefits-section"
+>
+
+  <div class="wrap">
+
+
+<!-- TITLE -->
+
+<div class="section-head reveal">
+
+  <span class="tag on-dark">
+    Benefits to You
+  </span>
+
+  <h2>
+    Grown to connect businesses and travelers
+  </h2>
+
+</div>
+
+
+<!-- THREE CARDS -->
+
+<div
+  class="benefit-cards reveal"
+  id="why"
+>
+
+
+  <!-- BRAND -->
+
+  <div class="benefit-card">
+
+    <!-- Brand Awareness: Megaphone / Advertising -->
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+
+      <path d="M8 24h7l19-10v20L15 24H8z"/>
+
+      <path d="M15 24l3 12h6l-3-12"/>
+
+      <path d="M38 18c2 2 3 4 3 6s-1 4-3 6"/>
+
+      <path d="M41 14c3 3 5 7 5 10s-2 7-5 10"/>
+
+    </svg>
+
+
+    <h3>
+      Brand Awareness
+    </h3>
+
+    <p>
+      Increase visibility
+    </p>
+
+  </div>
+
+
+
+  <!-- CUSTOMERS -->
+
+  <div class="benefit-card">
+
+    <!-- Drive More Customers: People + Growth -->
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+
+      <circle
+        cx="18"
+        cy="16"
+        r="5"
+      />
+
+      <circle
+        cx="32"
+        cy="18"
+        r="4"
+      />
+
+      <path
+        d="M8 36c0-7 4-11 10-11s10 4 10 11"
+      />
+
+      <path
+        d="M28 27c2-3 5-5 8-5 5 0 8 4 8 10"
+      />
+
+      <!-- Growth arrow -->
+      <path
+        d="M31 10l7-6"
+      />
+
+      <path
+        d="M32 4h6v6"
+      />
+
+    </svg>
+
+
+    <h3>
+      Drive More Customers
+    </h3>
+
+    <p>
+      Reach more visitors
+    </p>
+
+  </div>
+
+
+
+  <!-- TOURISM -->
+
+  <div class="benefit-card">
+
+    <!-- Local Tourism Growth: Location + Growth -->
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+
+      <!-- Location pin -->
+      <path
+        d="M24 42s13-11 13-22a13 13 0 1 0-26 0c0 11 13 22 13 22z"
+      />
+
+      <circle
+        cx="24"
+        cy="20"
+        r="4"
+      />
+
+      <!-- Growth chart -->
+      <path
+        d="M9 42h30"
+      />
+
+      <path
+        d="M14 36l7-7 5 5 9-11"
+      />
+
+      <path
+        d="M29 23h6v6"
+      />
+
+    </svg>
+
+
+    <h3>
+      Support Local Tourism Growth
+    </h3>
+
+    <p>
+      Grow Melaka together
+    </p>
+
+  </div>
+
+
+</div>
+
+
+
+<!-- THREE DESCRIPTIONS -->
+
+<div class="benefit-descriptions reveal">
+
+
+  <div class="benefit-description">
+
+    <p>
+      Advertising in the magazine increases visibility among a targeted audience of travelers and locals. Dedicated online listings remain accessible to travelers year-round.
+    </p>
+
+  </div>
+
+
+  <div class="benefit-description">
+
+    <p>
+      With distribution in hotels, restaurants, and attractions, the magazine reaches visitors at key decision moments—encouraging them to visit featured businesses and increasing foot traffic and sales.
+    </p>
+
+  </div>
+
+
+  <div class="benefit-description">
+
+    <p>
+      A collective effort in promoting Melaka as a vibrant destination, helping attract more visitors and boosting the local economy.
+    </p>
+
+  </div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<section class="cta-band">
+
+  <div class="wrap cta-flex reveal">
+
+    <div>
+
+      <span
+        class="tag"
+        style="
+          border-color:var(--purple-900);
+          color:var(--purple-900);
+        "
+      >
+        Why Us
+      </span>
+
+
+      <h3>
+        Why GO MELAKA
+      </h3>
+
+
+      <p>
+        Travelers are actively searching for places to visit, eat, shop, and stay, but fragmented social media and scattered travel information make it difficult for them to discover your business.
+      </p>
+
+    </div>
+
+
+    <div class="cta-btns">
+
+      <a
+        class="btn btn-dark"
+        href="tel:0374990000"
+      >
+        Call Us
+      </a>
+
+
+      <a
+        class="btn btn-outline-dark"
+        href="#contact"
+      >
+        Get a Quotation
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+  <div class="wrap">
+
+
+    <div class="section-head reveal">
+
+      <span class="tag">
+        About Us
+      </span>
+
+
+      <div class="eco-heading">
+  <h2>Our 360° Marketing Ecosystem</h2>
+</div>
+
+    </div>
+
+<style>
+/* =========================
+   360 MARKETING ECOSYSTEM
+   ========================= */
+   
+   <section id="about">
+
+  <div class="wrap">
+
+
+    <div class="section-head reveal">
+
+      <span class="tag">
+        About Us
+      </span>
+
+
+      <h2>
+        Our 360° Marketing Ecosystem
+      </h2>
+
+    </div>
+
+.eco-section {
+  background: #28081F;
+  color: #F7F3EA;
+  padding: 80px 0;
+}
+
+.eco-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Section heading */
+.eco-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.eco-heading .eco-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #FECC07;
+  padding: 6px 13px;
+  border: 1.5px solid #FECC07;
+  border-radius: 20px;
+}
+
+.eco-heading .eco-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FECC07;
+}
+
+.eco-heading h2 {
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.08;
+  margin: 18px 0 0;
+  color: #FFFFFF;
+}
+
+/* =========================
+   TOP 3 CARDS
+   ========================= */
+
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+/* Each card */
+.eco-card {
+  background: #F7F3EA;
+  color: #1D1620;
+  min-height: 230px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.eco-card h3 {
+  font-family: 'Archivo Expanded', sans-serif;
+  font-size: 17px;
+  line-height: 1.2;
+  margin: 0 0 18px;
+  color: #28081F;
+}
+
+.eco-card p {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  color: #4A404E;
+}
+
+.eco-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.eco-card li {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4A404E;
+  margin-bottom: 4px;
+}
+
+/* Small yellow line */
+.eco-card::before {
+  content: "";
+  width: 45px;
+  height: 4px;
+  background: #FECC07;
+  margin-bottom: 22px;
+}
+
+
+/* =========================
+   BOTTOM 3 CARDS
+   ========================= */
+
+.eco-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.18);
+  border-left: 1px solid rgba(255,255,255,0.18);
+  border-right: 1px solid rgba(255,255,255,0.18);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.eco-bottom-card {
+  background: #3A0E4A;
+  padding: 30px 26px;
+  min-height: 190px;
+}
+
+.eco-bottom-card h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #FECC07;
+  margin: 0 0 14px;
+}
+
+.eco-bottom-card p {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #D9CBE0;
+  margin: 0;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 850px) {
+
+  .eco-grid,
+  .eco-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-card {
+    min-height: auto;
+  }
+
+  .eco-bottom-card {
+    min-height: auto;
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .eco-section {
+    padding: 55px 0;
+  }
+
+  .eco-wrap {
+    padding: 0 20px;
+  }
+
+  .eco-heading {
+    text-align: left;
+    margin-bottom: 30px;
+  }
+
+  .eco-card,
+  .eco-bottom-card {
+    padding: 25px 22px;
+  }
+
+}
+<style>
+/* ================================
+   360 MARKETING ECOSYSTEM
+   FULL WIDTH BACKGROUND
+   ================================ */
+
+.eco-section {
+  width: 100%;
+  margin: 0;
+  padding: 76px 0;
+  background: #28081F;
+  color: #F7F3EA;
+  overflow: hidden;
+}
+
+/* Full width inner area */
+.eco-wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ================================
+   TITLE
+   ================================ */
+
+.eco-heading {
+  margin-bottom: 44px;
+}
+
+.eco-heading .eco-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+
+  color: #FECC07;
+  padding: 6px 13px;
+
+  border: 1.5px solid #FECC07;
+  border-radius: 20px;
+}
+
+.eco-heading .eco-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FECC07;
+}
+
+.eco-heading h2 {
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 800;
+
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.08;
+
+  margin: 16px 0 0;
+
+  color: #FFFFFF;
+}
+
+
+/* ================================
+   TOP 3 CARDS
+   ================================ */
+
+.eco-grid {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 1px;
+
+  background: rgba(255,255,255,0.18);
+
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+
+/* Individual cards */
+
+.eco-card {
+  background: #F7F3EA;
+
+  color: #1D1620;
+
+  min-height: 230px;
+
+  padding: 30px 26px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Yellow line */
+
+.eco-card::before {
+  content: "";
+
+  width: 45px;
+  height: 4px;
+
+  background: #FECC07;
+
+  margin-bottom: 22px;
+}
+
+
+/* Card title */
+
+.eco-card h3 {
+  font-family: 'Archivo Expanded', sans-serif;
+
+  font-size: 17px;
+  line-height: 1.2;
+
+  margin: 0 0 18px;
+
+  color: #28081F;
+}
+
+
+/* Card list */
+
+.eco-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.eco-card li {
+  font-family: 'Work Sans', sans-serif;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  color: #4A404E;
+
+  margin-bottom: 4px;
+}
+
+
+/* ================================
+   BOTTOM 3 CARDS
+   ================================ */
+
+.eco-bottom {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 1px;
+
+  background: rgba(255,255,255,0.18);
+
+  border-left: 1px solid rgba(255,255,255,0.18);
+  border-right: 1px solid rgba(255,255,255,0.18);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+
+.eco-bottom-card {
+  background: #3A0E4A;
+
+  padding: 30px 26px;
+
+  min-height: 190px;
+}
+
+
+.eco-bottom-card h4 {
+  font-family: 'IBM Plex Mono', monospace;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  letter-spacing: .05em;
+  text-transform: uppercase;
+
+  color: #FECC07;
+
+  margin: 0 0 14px;
+}
+
+
+.eco-bottom-card p {
+  font-family: 'Work Sans', sans-serif;
+
+  font-size: 14px;
+  line-height: 1.65;
+
+  color: #D9CBE0;
+
+  margin: 0;
+}
+
+
+/* ================================
+   MOBILE
+   ================================ */
+
+@media (max-width: 850px) {
+
+  .eco-grid,
+  .eco-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-card {
+    min-height: auto;
+  }
+
+  .eco-bottom-card {
+    min-height: auto;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .eco-section {
+    padding: 55px 0;
+  }
+
+  .eco-wrap {
+    padding: 0 20px;
+  }
+
+  .eco-heading {
+    margin-bottom: 30px;
+  }
+
+  .eco-card,
+  .eco-bottom-card {
+    padding: 25px 22px;
+  }
+
+}
+<style>
+/* =========================
+   360 MARKETING ECOSYSTEM
+   FULL WIDTH DARK BACKGROUND
+   ========================= */
+
+.eco-section {
+  background: var(--purple-900);
+  color: var(--paper);
+  padding: 76px 0;
+  width: 100%;
+}
+
+.eco-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* =========================
+   HEADING
+   ========================= */
+
+.eco-heading {
+  width: max-content;
+  max-width: none;
+  margin: 0 0 5px;
+  white-space: nowrap;
+}
+
+.eco-heading .eco-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+
+  color: var(--yellow-400);
+
+  padding: 5px 12px 5px 10px;
+
+  border: 1.5px solid var(--yellow-400);
+  border-radius: 20px;
+
+  background: transparent;
+}
+
+.eco-heading .eco-tag::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--yellow-400);
+
+  flex:none;
+}
+
+.eco-heading h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+
+  font-size: clamp(26px, 3.4vw, 38px);
+
+  line-height: 1.08;
+
+  margin: 16px 0 0;
+
+  color: var(--white);
+}
+
+
+/* =========================
+   TOP 3 CARDS
+   ========================= */
+
+.eco-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 1px;
+
+  background: rgba(255,255,255,.16);
+
+  border: 1px solid rgba(255,255,255,.16);
+}
+
+
+/* Card */
+
+.eco-card {
+
+  background: var(--purple-900);
+
+  color: var(--paper);
+
+  min-height: 230px;
+
+  padding: 30px 26px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-start;
+
+}
+
+
+/* Yellow line */
+
+.eco-card::before {
+
+  content: "";
+
+  width: 45px;
+
+  height: 4px;
+
+  background: var(--yellow-400);
+
+  margin-bottom: 22px;
+
+}
+
+
+/* Card title */
+
+.eco-card h3 {
+
+  font-family: var(--font-display);
+
+  font-size: 17px;
+
+  line-height: 1.2;
+
+  margin: 0 0 18px;
+
+  color: var(--white);
+
+}
+
+
+/* Card list */
+
+.eco-card ul {
+
+  margin: 0;
+
+  padding-left: 18px;
+}
+
+.eco-card li {
+
+  font-family: var(--font-body);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  color: #D9CBE0;
+
+  margin-bottom: 4px;
+}
+
+
+/* =========================
+   BOTTOM 3 CARDS
+   ========================= */
+
+.eco-bottom {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 1px;
+
+  background: rgba(255,255,255,.16);
+
+  border-left: 1px solid rgba(255,255,255,.16);
+
+  border-right: 1px solid rgba(255,255,255,.16);
+
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+
+
+/* Bottom card */
+
+.eco-bottom-card {
+
+  background: var(--purple-900);
+
+  padding: 30px 26px;
+
+  min-height: 190px;
+}
+
+
+/* Yellow heading */
+
+.eco-bottom-card h4 {
+
+  font-family: var(--font-mono);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  letter-spacing: .05em;
+
+  text-transform: uppercase;
+
+  color: var(--yellow-400);
+
+  margin: 0 0 14px;
+}
+
+
+/* Bottom text */
+
+.eco-bottom-card p {
+
+  font-family: var(--font-body);
+
+  font-size: 14px;
+
+  line-height: 1.65;
+
+  color: #D9CBE0;
+
+  margin: 0;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 850px) {
+
+  .eco-grid,
+  .eco-bottom {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .eco-card {
+
+    min-height: auto;
+
+  }
+
+  .eco-bottom-card {
+
+    min-height: auto;
+
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .eco-section {
+
+    padding: 52px 0;
+
+  }
+
+  .eco-wrap {
+
+    padding: 0 20px;
+
+  }
+
+}
+
+
+/* =========================
+   IMPORTANT:
+   REMOVE ANY WHITE / CREAM
+   BACKGROUND FROM THIS SECTION
+   ========================= */
+
+.eco-section,
+.eco-section .eco-wrap,
+.eco-section .eco-grid,
+.eco-section .eco-bottom,
+.eco-section .eco-card,
+.eco-section .eco-bottom-card {
+
+  box-sizing: border-box;
+
+}
+</style>
+
+
+<!-- =========================
+     OUR 360 MARKETING ECOSYSTEM
+     ========================= -->
+
+<section class="eco-section" id="ecosystem">
+
+  <div class="eco-wrap">
+
+    <!-- TOP 3 -->
+
+    <div class="eco-grid">
+
+
+      <!-- 1 -->
+
+      <div class="eco-card">
+
+        <h3>
+          Travel Magazine
+        </h3>
+
+        <ul>
+
+          <li>
+            Professional print distribution
+          </li>
+
+          <li>
+            High-quality printed magazine
+          </li>
+
+          <li>
+            Distributed across hotels, restaurants and attractions
+          </li>
+
+          <li>
+            Direct exposure to travelers
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <!-- 2 -->
+
+      <div class="eco-card">
+
+        <h3>
+          Digital Tourism Portal
+        </h3>
+
+        <ul>
+
+          <li>
+            Dedicated business profiles
+          </li>
+
+          <li>
+            Google Maps integration
+          </li>
+
+          <li>
+            Direct WhatsApp enquiries
+          </li>
+
+          <li>
+            Travel recommendation listings
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <!-- 3 -->
+
+      <div class="eco-card">
+
+        <h3>
+          Video Storytelling
+        </h3>
+
+        <ul>
+
+          <li>
+            High-conversion content
+          </li>
+
+          <li>
+            Business history &amp; local culture
+          </li>
+
+          <li>
+            Signature products
+          </li>
+
+          <li>
+            Customer experience
+          </li>
+
+        </ul>
+
+      </div>
+
+
+    </div>
+
+
+    <!-- BOTTOM 3 -->
+
+    <div class="eco-bottom">
+
+
+      <!-- 4 -->
+
+      <div class="eco-bottom-card">
+
+        <h4>
+          Social Media Exposure
+        </h4>
+
+        <p>
+          Facebook, Instagram, TikTok and
+          XiaoHongShu exposure, supported by
+          viral reach, seasonal campaigns,
+          tourist itineraries and food reviews.
+        </p>
+
+      </div>
+
+
+      <!-- 5 -->
+
+      <div class="eco-bottom-card">
+
+        <h4>
+          Voucher Distribution
+        </h4>
+
+        <p>
+          Exclusive deals and promotional
+          vouchers offered through our platform
+          and magazine, helping drive customer
+          visits and increase conversions for
+          participating businesses.
+        </p>
+
+      </div>
+
+
+      <!-- 6 -->
+
+      <div class="eco-bottom-card">
+
+        <h4>
+          Business Promotion
+        </h4>
+
+        <p>
+          A combined digital and print approach
+          that gives local businesses greater
+          visibility and helps connect them with
+          travelers and local customers.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     DETAIL SECTION
+========================= -->
+
+<section class="steel">
+
+  <div class="wrap">
+
+    <!-- SECTION TITLE -->
+
+    <div class="section-head reveal">
+
+      <span class="tag">
+        Our Distribution
+      </span>
+
+      <h2>
+        Network
+      </h2>
+
+      <p class="network-desc">
+  Distributed across hotels, restaurants, and key attractions to reach travelers at multiple touchpoints.
+</p>
+
+    </div>
+
+
+    <!-- DISTRIBUTION GRID -->
+
+    <div class="distribution-grid">
+
+
+      <!-- HOTEL & RESORT -->
+
+      <div class="detail-row reveal">
+
+        <div class="detail-visual">
+
+          <!-- Hotel Icon -->
+          <img
+  src="hotel.jpeg"
+  alt="Hotel and Resort in Melaka"
+>
+
+          <div class="stripe"></div>
+
+        </div>
+
+
+        <div class="detail-copy">
+
+          <h3>
+            Hotel & Resort
+          </h3>
+
+          <p>
+            GO MELAKA helps hotels and resorts increase visibility among travelers by showcasing their accommodation, facilities and services through targeted marketing and travel-focused content. This helps visitors discover suitable places to stay while planning and enjoying their trip in Melaka.
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ATTRACTION -->
+
+      <div class="detail-row reveal">
+
+        <div class="detail-visual">
+
+          <!-- Attraction / Landmark Icon -->
+          <img
+  src="attraction.jpg"
+  alt="Attractions in Melaka"
+>
+
+          <div class="stripe"></div>
+
+        </div>
+
+
+        <div class="detail-copy">
+
+          <h3>
+            Attraction
+          </h3>
+
+          <p>
+            GO MELAKA gives attractions greater exposure by introducing visitors to the places, landmarks and experiences that make Melaka unique. Through travel-focused promotion, visitors can discover more attractions and plan their journeys with greater ease.
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- RESTAURANT -->
+
+      <div class="detail-row reveal">
+
+        <div class="detail-visual">
+
+          <!-- Restaurant Icon -->
+          <img
+  src="restaurant.jpeg"
+  alt="Attractions in Melaka"
+>
+
+          <div class="stripe"></div>
+
+        </div>
+
+
+        <div class="detail-copy">
+
+          <h3>
+            Restaurant
+          </h3>
+
+          <p>
+            GO MELAKA helps restaurants connect with both local diners and travelers by highlighting their food, dining experience and unique local flavours. By featuring restaurants in travel-focused content, visitors can discover where to eat while exploring Melaka.
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- MUSEUM -->
+
+      <div class="detail-row reveal">
+
+        <div class="detail-visual">
+
+          <!-- Museum Icon -->
+          <img
+  src="museum.jpeg"
+  alt="Attractions in Melaka"
+>
+
+          <div class="stripe"></div>
+
+        </div>
+
+
+        <div class="detail-copy">
+
+          <h3>
+            Museum
+          </h3>
+
+          <p>
+            GO MELAKA promotes museums and cultural attractions by helping visitors discover the history, heritage and stories behind Melaka. By featuring these places as part of the travel experience, visitors are encouraged to explore the city's rich cultural identity.
+          </p>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+<div class="hazard"></div>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer id="contact">
+
+  <div class="wrap">
+
+
+    <div class="foot-grid">
+
+
+      <!-- BRAND -->
+
+      <div>
+
+        <div class="foot-brand">
+ 
+<span class="brand-name">
+  GO <span class="footer-melaka">MELAKA</span>
+</span>
+</div>
+
+
+        <p>
+          Our specialists are here to help you choose what suits you best.
+        </p>
+
+      </div>
+
+      <!-- CONTACT -->
+
+      <div>
+
+        <h6>
+          Contact Us
+        </h6>
+
+
+        <div class="contact-line">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+
+            <path
+              d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2Z"
+            />
+
+          </svg>
+
+          <span>
+            03-7499 0000
+          </span>
+
+        </div>
+        
+         <div class="contact-line">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="14"
+        rx="2"
+      />
+
+      <path
+        d="M3 7l9 6 9-6"
+      />
+
+    </svg>
+
+    <span>
+     info@findbulous.com
+    </span>
+
+  </div>
+
+
+
+        <div class="contact-line">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+
+            <path
+              d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"
+            />
+
+            <circle
+              cx="12"
+              cy="10"
+              r="3"
+            />
+
+          </svg>
+
+
+          <span>
+            Melaka, Malaysia
+          </span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- QUICK LINKS -->
+
+      <div>
+
+        <h6>
+          Quick Links
+        </h6>
+
+
+        <nav>
+
+          <a href="#mission">
+            Our Mission
+          </a>
+
+          <a href="#benefits">
+            Benefits
+          </a>
+          
+          <a href="#why">
+            Why
+          </a>
+
+          <a href="#about">
+            About
+          </a>
+
+          <a href="tel:0374990000">
+            Call Us
+          </a>
+
+        </nav>
+
+      </div>
+
+
+    </div>
+
+
+
+    <div class="foot-bottom">
+
+      <span>
+        ©️ 2026 GO MELAKA
+      </span>
+
+      <span>
+        Melaka, Malaysia
+      </span>
+
+    </div>
+
+
+  </div>
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* MOBILE MENU */
+
+var toggle =
+  document.getElementById('navToggle');
+
+var nav =
+  document.getElementById('mainNav');
+
+
+if(toggle){
+
+  toggle.addEventListener(
+    'click',
+    function(){
+
+      var open =
+        nav.classList.toggle('open');
+
+      toggle.setAttribute(
+        'aria-expanded',
+        open ? 'true' : 'false'
+      );
+
+    }
+  );
+
+
+  nav
+    .querySelectorAll('a')
+    .forEach(function(a){
+
+      a.addEventListener(
+        'click',
+        function(){
+
+          nav.classList.remove('open');
+
+          toggle.setAttribute(
+            'aria-expanded',
+            'false'
+          );
+
+        }
+      );
+
+    });
+
+}
+
+
+
+/* SCROLL REVEAL */
+
+var prefersReduced =
+  window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+
+if(
+  !prefersReduced &&
+  'IntersectionObserver' in window
+){
+
+  var io =
+    new IntersectionObserver(
+      function(entries){
+
+        entries.forEach(
+          function(e){
+
+            if(e.isIntersecting){
+
+              e.target.classList.add('in');
+
+              io.unobserve(e.target);
+
+            }
+
+          }
+        );
+
+      },
+      {
+        threshold:0.12
+      }
+    );
+
+
+  document
+    .querySelectorAll('.reveal')
+    .forEach(
+      function(el){
+
+        io.observe(el);
+
+      }
+    );
+
+
+}else{
+
+  document
+    .querySelectorAll('.reveal')
+    .forEach(
+      function(el){
+
+        el.classList.add('in');
+
+      }
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>
